@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {
+      "run": "verify_regular.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_upper.py",
+      "timeout_seconds": 180
+    }
+  ]
+}

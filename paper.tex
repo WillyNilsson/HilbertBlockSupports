@@ -1,0 +1,1234 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={How many coordinates do almost Euclidean blocks need?}}
+\title{How many coordinates do almost Euclidean blocks need?}
+\author{Willy Nilsson}
+\date{December 2026}
+\begin{document}
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY \qquad DISTORTION\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}How many coordinates do almost\\Euclidean blocks need?\par}
+\vspace{11pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+Gowers asked whether every renorming of Hilbert space admits
+arbitrarily accurate Euclidean blocks whose length exceeds the
+last coordinate of the first vector. We construct a single
+unconditional norm with the following property. On successive
+$n$-dimensional spans whose Banach--Mazur distances to $\ell_2^n$
+tend to one as $n$ grows, the squared mass of ordinary unit vectors
+on any polynomial number of coordinates tends uniformly to zero.
+The squared norm and its second differences can be made
+arbitrarily close to their Hilbert counterparts. The proof
+uses the distribution of an entropy optimizer over levels of
+an implicit sequence norm. We also determine the optimal
+uniform support bound $n^{\Theta((\log B)/\varepsilon)}$ for
+comparison $B\ge2$ and accuracy $0<\varepsilon\le1/100$.
+Here the lower example depends on the parameters. The upper
+estimate uses a Poisson process invariant under simultaneous
+dilation of time and squared size.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Hilbert space, distortion, block bases, Krivine's theorem, renorming.}
+
+\section{The question and the support parameter}
+
+Gowers \cite{go:MO} asked in 2010 whether for every equivalent norm on
+$\ell_2$ and every $\epsilon>0$ there is a successive family
+$v_1<\cdots<v_n$ spanning a space $(1+\epsilon)$-isomorphic to
+$\ell_2^n$ with $n>\max\supp v_1$. Here we use the usual coordinate
+basis indexed by $\N=\{1,2,\ldots\}$. The family and its length may both depend on the norm and
+the tolerance. We give a negative answer in Theorem~\ref{go:main}.
+
+The question sits between two classical results. Block finite
+representability gives almost Euclidean successive families of any
+prescribed finite length in every renorming of $\ell_2$.
+Indeed Krivine's theorem and its block versions
+\cite{go:Krivine,go:Rosenthal,go:Lemberg} give a common exponent
+for arbitrarily accurate finite representations of all lengths.
+Comparison of sums of normalized disjoint vectors with their
+$\ell_2$ norms forces this exponent to be two. For the finite
+block formulation see also \cite[Theorem~0.1]{go:OSK}.
+At the other extreme Odell and Schlumprecht \cite{go:OS}
+proved arbitrary distortion on infinite-dimensional subspaces
+of $\ell_2$. Their entropy optimization and the implicit
+sequence norms of Schlumprecht \cite{go:Sch} motivate the
+construction here.
+
+Gowers posed his question in a discussion of Dodos's questions
+\cite{go:Dodos1,go:Dodos2} on the location of distortion witnesses.
+There is an important distinction. In the first Schreier family
+formulation, one chooses a finite index set $F$ in an infinite
+block sequence with $|F|\le\min F$, and compares norm values on
+the original unit sphere of its span. See Beanland, Causey and
+Motakis \cite[Problem~3]{go:BCM}. Gowers's finite question
+compares $n$ directly with a coordinate position and allows
+an arbitrary linear isomorphism of the span to a Euclidean space.
+These are distinct questions. Our proof handles this freedom by deriving a diagonal comparison
+from the putative isomorphism.
+
+The positive estimate in Theorem~\ref{go:reverse} is related to
+quantitative finite-dimensional forms of Krivine's theorem
+\cite{go:AM} and to Gowers's work on almost symmetric block
+bases \cite{go:G89,go:G90}. In this paper the ambient basis
+has a given comparison constant $B$ with the $\ell_2$ basis.
+We count the nonzero coordinates of the vectors separately
+and permit arbitrarily large gaps between them.
+Almost symmetry alone would allow, for instance, an $\ell_p^n$
+norm with $p$ close to two but still outside the required
+Euclidean tolerance. Conversely a bound on the entire ambient
+dimension would also control the positions of the coordinates.
+The use of a spreading norm, in the tradition of Brunel and
+Sucheston \cite{go:BS}, leaves those positions unrestricted.
+Our quantitative comparison is between a uniform guarantee
+and examples that may depend on the parameters. Theorem~\ref{go:main}
+has the additional feature that the same norm works for every fixed
+polynomial threshold.
+
+In particular Litvak \cite[Theorem~1]{go:Lit} already implies a
+polynomial bound for fixed parameters over the reals. In that
+theorem take $p=2$, $q=1$, $C_1=1$, $C_2=B$ and accuracy
+$\varepsilon/4$. In dimension $m$ the guaranteed length is
+at least $c_\varepsilon (m/\log m)^\nu$ with
+$\nu\asymp_B\varepsilon^2$. The ratio of the two comparison
+constants is less than $1+\varepsilon$. Inverting for fixed
+$B,\varepsilon$ bounds the ambient dimension as well as the
+support sizes. We allow unrestricted positions and determine
+the sharp joint dependence of the support exponent on
+$B,\varepsilon$.
+
+The entropy construction and the support bounds appeared in
+our longer project manuscript \cite{go:Draft}. Here we focus on the
+Hilbert case. We give one argument for the small-support and
+small-mass obstructions and strengthen the regularity to
+two-sided quadratic estimates with constants arbitrarily close
+to the Euclidean ones.
+
+Here is a guide to the argument. Each mass distribution on
+coordinates selects a norming functional by maximizing a weighted
+sum of logarithms. The contributions to this functional from
+different scales give a second probability distribution, on
+levels. A small defect in the entropy of an average makes the
+two level distributions close. The key step is
+Lemma~\ref{go:drift}. It estimates a single defect by looking
+both up and down a binary tree. The strict concavity of the
+square root prevents all nodes from sharing the level distribution
+of a block with small support. Theorem~\ref{go:flat} also rules
+out concentration on small coordinate sets inside a large support.
+
+Section~\ref{go:upper-section} proves the sharp uniform estimate.
+
+\section{A finite block obstruction}
+
+Write $x<y$ for successive nonzero finitely supported vectors, so that
+$\max\supp x<\min\supp y$. We use either real or complex scalars. The Banach--Mazur distance between two spaces of the same finite dimension is the infimum of $\|T\|\|T^{-1}\|$ over all linear isomorphisms between them.
+
+\begin{thm}\label{go:main}
+For every $0<\rho<1$ there is a $1$-unconditional norm $N$
+on $\ell_2$ with
+\begin{align}
+  \|x\|_2^2 &\le N(x)^2\le(1+\rho)\|x\|_2^2,\label{go:size}\\
+ \big|N(x+h)^2+N(x-h)^2-2N(x)^2-2\|h\|_2^2\big|
+           &\le \rho\|h\|_2^2\qquad (x,h\in\ell_2).\label{go:quad}
+\end{align}
+For every $C>0$ there is an $\epsilon_C>0$ such that if $n\ge2$ and
+\[
+          v_1<\cdots<v_n,\qquad |\supp v_1|\le n^C ,
+\]
+then their span with norm $N$ has Banach--Mazur distance at least
+$1+\epsilon_C$ from $\ell_2^n$.
+\end{thm}
+
+Taking $C=1$ and tolerance $\epsilon_1/2$ gives the negative
+answer to \cite{go:MO}. The position condition would imply
+$|\supp v_1|\le n-1$. The norm stays fixed as $C$ varies.
+Even arbitrarily long tails leave an obstruction if a fixed
+positive fraction of squared mass remains on polynomially many
+coordinates.
+
+\begin{thm}\label{go:flat}
+For the same norm, let $X_n$ be spanned by $n$ successive vectors
+and suppose $d_{\mathrm{BM}}((X_n,N),\ell_2^n)\to1$. Then for
+every $C>0$,
+\[
+        \sup_{\substack{x\in X_n,\ \|x\|_2=1\\
+                          E\subset\N,\ |E|\le n^C}}
+                         \|P_E x\|_2\longrightarrow0 .
+\]
+This holds along any subsequence $n\to\infty$.
+\end{thm}
+
+Here $P_E$ is the usual coordinate projection. The lower
+second-difference estimate gives a quadratic midpoint deficit
+on the unit sphere by taking $x=(u+v)/2$, $h=(u-v)/2$.
+The upper estimate and the quadratic mean inequality give a
+quadratic modulus of smoothness. Thus the same norm is uniformly
+convex and uniformly smooth, both of power type two.
+
+\section{An entropy estimate for successive probabilities}
+
+\subsection{An implicit norm and its norming functionals}
+
+Work first on real $c_{00}$. Use natural logarithms except in $\log_2$.
+Put $\alpha_l=e^{-\sqrt l}$ for $l\ge1$ and define
+\begin{align}
+  |x|&=\sup_{\substack{t\ge0\\\|t\|_2\le1}}
+       \frac{t_0\|x\|_\infty+\sum_{l\ge1}t_l\alpha_l\sigma_{2^l}(x)}
+            {1+\sum_{l\ge1}t_l\alpha_l},\label{go:implicit}\\
+  \sigma_m(x)&=\sup_{I_1<\dots<I_s,\,s\le m}
+                            \sum_{a=1}^s|P_{I_a}x|,\notag
+\end{align}
+where the $I_a$ are finite intervals and $P_I$ denotes restriction.
+Iterate starting at $\|\cdot\|_\infty$. The iterates are increasing
+absolute norms bounded by $\|\cdot\|_1$. Taking the limit gives
+\eqref{go:implicit} by monotone convergence. Coordinate projections
+are contractive and coordinate vectors have norm one.
+Moving the denominator across the inequality defining the supremum
+gives
+\begin{equation}\label{go:profile}
+ |x|=\|b(x)\|_2,\qquad b_0(x)=\|x\|_\infty,\qquad
+ b_l(x)=\alpha_l\big(\sigma_{2^l}(x)-|x|\big)\quad(l\ge1).
+\end{equation}
+Indeed, $\sigma_m(x)\ge|x|$, the denominators are uniformly bounded
+by $1+\|\alpha\|_2$, and the supremum of $t\cdot b(x)$ is $\|b(x)\|_2$.
+The subtraction in \eqref{go:profile} will let us work with a single
+auxiliary norm for all powers $C$.
+
+Write $\mathcal B$ for the finitely supported nonnegative elements
+of the dual unit ball of this norm. A level $l$ test, $l\ge1$, is
+a sum of at most $2^l$ elements of $\mathcal B$ supported on
+respective successive intervals. A level zero test is a coordinate
+functional. By \eqref{go:implicit}, every level $l\ge1$ test has
+dual norm at most
+\begin{equation}\label{go:test}
+                  (1+\alpha_l)/\alpha_l\le 2e^{\sqrt l}.
+\end{equation}
+
+For each finitely supported probability $p$ on $\N$ set
+\[
+ E(p,G)=\sum_{i\in\supp p}p_i\log G_i,\qquad
+ E(p)=\max_{G\in\mathcal B}E(p,G).
+\]
+Here $\log0=-\infty$. A maximizer $G_p$, supported on $\supp p$,
+exists by compactness, is positive on that support, and is unique
+there by strict concavity. Put $u_p=p/G_p$ there and zero elsewhere.
+Then $|u_p|=G_p(u_p)=1$, since differentiation towards
+$G\in\mathcal B$ gives $G(u_p)\le1$. Write
+\[
+       B(p)=b(u_p),\qquad Z(p)=1+\sum_{l\ge1}\alpha_l B_l(p).
+\]
+
+On the finite support of $p$ we have a representation
+\begin{equation}\label{go:dual}
+ G_p=\sum_{l\ge0}a_l(p)F_l,\qquad
+ a_0(p)=B_0(p)/Z(p),\qquad a_l(p)=B_l(p)\alpha_l/Z(p)\quad(l\ge1),
+\end{equation}
+where $F_l$ is a convex combination of level $l$ tests norming the
+corresponding expression $\|u_p\|_\infty$ or
+$\sigma_{2^l}(u_p)$.
+Here are details. On this support consider all functionals
+\[
+  \frac{t_0 F_0+\sum_{l\ge1} t_l\alpha_l F_l}
+                       {1+\sum_{l\ge1} t_l\alpha_l},
+        \qquad t\ge0,\quad\|t\|_2\le1,
+\]
+with each $F_l$ in the convex hull of all level $l$ tests on the
+support. This set is compact by taking coordinatewise limits, since
+each entry of a test is bounded by one and the numerator and
+denominator tails are uniformly bounded by $\|\alpha_{>L}\|_2$.
+It is convex since the pairs of numerators and denominators form a
+convex set by combining coefficients first. To obtain any prescribed
+convex combination of ratios, reweight the coefficients of the pairs
+by the reciprocals of the denominators and normalize. The support
+function of this compact convex set at a nonnegative vector is its
+norm by \eqref{go:implicit}. Every positive dual unit vector is thus
+dominated coordinatewise by a member of the set, by separation after
+subtracting the nonnegative orthant. For $G_p$ this must be equality
+since $u_p$ is strictly positive on the support. Equality in
+\eqref{go:profile} forces $t=B(p)$ by Cauchy--Schwarz and the
+claimed norming property whenever $t_l>0$. When $t_l=0$ we may
+choose any maximizing test. This proves \eqref{go:dual}.
+
+Consequently
+\begin{equation}\label{go:joint}
+      w_{il}=u_{p,i}\, a_l(p)(F_l)_i
+\end{equation}
+is a probability on coordinates and levels, with marginals $p_i$ and
+\begin{equation}\label{go:W}
+ W_0(p)=B_0(p)^2/Z(p),\qquad
+ W_l(p)=(B_l(p)^2+\alpha_l B_l(p))/Z(p)\quad(l\ge1).
+\end{equation}
+In particular the map from $B(p)$ to $W(p)$ is uniformly continuous
+on the nonnegative unit sphere of $\ell_2$ with values in $\ell_1$, by Cauchy--Schwarz. If a functional $H$
+satisfies
+\[
+              H_i\ge\sum_l r_{il} a_l(p)(F_l)_i,\qquad r_{il}>0,
+\]
+then Jensen's inequality conditional on $i$ gives
+\begin{equation}\label{go:jensen}
+       \sum_i p_i\log(H_i/G_{p,i})\ \ge\
+                     \sum_{i,l}w_{il}\log r_{il}.
+\end{equation}
+We use only ratios bounded away from zero in each application. The
+same argument permits different functionals on disjoint intervals.
+
+For successive probabilities $p_1<\cdots<p_m$, set $p=m^{-1}\sum_j p_j$
+and
+\[
+  \Delta(p_1,\ldots,p_m)=m^{-1}\sum_j E(p_j)-E(p).
+\]
+The same formula defines the defect without successiveness. It is
+nonnegative by convexity. For successive probabilities and $m=2^D$ with a positive integer $D$,
+\begin{equation}\label{go:bound}
+      \Delta(p_1,\ldots,p_m)\le \sqrt D+\log2 ,
+\end{equation}
+by applying \eqref{go:test} to $\sum_jG_{p_j}$.
+
+\subsection{Small binary defect}
+
+\begin{lem}\label{go:close}
+If $p<q$ and $\Delta(p,q)\to0$ along a sequence, then
+$\|W(p)-W(q)\|_1\to0$, and $W_l(p),W_l(q)\to0$ for every fixed
+$l\ge0$.
+\end{lem}
+\begin{proof}
+Put $G=G_{(p+q)/2}$. Then $0\le E(p)-E(p,G)\le2\Delta(p,q)$
+and similarly for $q$. Jensen gives
+$G(u_p),G(u_q)\ge\exp(-2\Delta(p,q))$. Consequently, for
+$x=u_p+u_q$ we have $|x|\to2$. Put $\alpha_0=0$ temporarily.
+By subadditivity of the $\sigma_m$,
+\[
+       0\le b(x)\le B(p)+B(q)+(2-|x|)\alpha .
+\]
+The left profile has norm tending to two, while the upper bound
+has norm at most $2+o(1)$. Their distance tends to zero since the
+square of that distance is bounded by the difference of the squared
+norms. Also $\|B(p)-B(q)\|_2\to0$ by the parallelogram identity.
+This proves the assertion about the distance of the $W$ profiles.
+Since $b_0(x)=\max(B_0(p),B_0(q))$, both level zero entries tend to zero.
+
+For every fixed $l\ge1$ we have
+$\sigma_{2^l}(u_p)-\sigma_{2^l}(u_q)\to0$ and
+\[
+   \sigma_{2^l}(u_p)+\sigma_{2^l}(u_q)-\sigma_{2^l}(x)\to0 .
+\]
+In a test by at most $2^l$ intervals on $x$, at most one interval
+can meet both supports. Thus one support meets at most $2^{l-1}$
+intervals. By the triangle inequality the last difference is at
+least the smaller of the two increments
+$\sigma_{2^l}(u)-\sigma_{2^{l-1}}(u)$, $u=u_p,u_q$. The increments
+differ by $o(1)$ and are nonnegative, so both tend to zero.
+As $\sigma_1(u)=1$, induction gives $\sigma_{2^l}(u)\to1$ and
+hence $B_l\to0$ at every fixed level. Apply \eqref{go:W}.
+\end{proof}
+
+
+\subsection{Restricting a test to successive intervals}
+
+For $D\ge1$ put
+\[
+  U_D(l)=\sqrt{l+D}-\sqrt l,\qquad
+  V_D(l)=\sqrt l-\sqrt{(l-D)_+},\qquad (a)_+=\max(a,0).
+\]
+Both functions are between zero and $\sqrt D$.
+
+\begin{lem}\label{go:two}
+Let $p$ be the equal mean of $m=2^D$ successive probabilities $p_j$
+and write $\Delta_D=\Delta(p_1,\dots,p_m)$. For every integer $L\ge D$
+we have
+\begin{equation}\label{go:lower}
+ \Delta_D\ge \sum_{l=0}^L V_D(l)W_l(p)-O(\log(L+1)).
+\end{equation}
+All constants are absolute.
+\end{lem}
+\begin{proof}
+Set $d_l=1/((l+1)(l+2))$, $l\ge0$, so that $\sum_l d_l=1$.
+Use the representation \eqref{go:dual} at $p$.
+Write $I_j$ for the interval hull of $\supp p_j$. For $1\le l\le L$
+write $F_l$ as the expectation of a random level $l$ test and let
+$n_j$ count the test intervals meeting $I_j$. The number of
+intersections of two successive interval families is bounded by the
+sum of their sizes. Thus
+\[
+            2^{-D}\sum_j\mathbb E n_j
+                       \le1+2^{l-D}\le 2^{1+(l-D)_+}.
+\]
+Put $R_l=(l-D)_++\lceil3\log_2(L+1)\rceil$. Discard the packets
+$j$ for which $\mathbb E n_j>2^{R_l}$ at some $1\le l\le L$.
+Their fraction is $O((L+1)^{-2})$. On every remaining packet
+and every such $l$ we have
+\begin{equation}\label{go:restriction}
+             \|P_{I_j}F_l\|_*\le A e^{\sqrt{R_l}}
+\end{equation}
+for an absolute $A$, where $\|\cdot\|_*$ denotes the dual norm.
+Indeed, when $n_j\le 2^{R_l+s}$ the restricted test has dual norm
+at most $2e^{\sqrt{R_l+s}}$ by \eqref{go:test}. The probability of
+$n_j>2^{R_l+s-1}$ is at most $2^{1-s}$ for $s\ge1$. Take expectations
+using $\sqrt{R_l+s}\le\sqrt{R_l}+\sqrt s$ and
+$\sum_{s\ge1}2^{1-s}e^{\sqrt s}<\infty$.
+
+On each retained packet use
+\[
+ H_j=\tfrac12 P_{I_j}G_p+
+     \tfrac1{2A}\sum_{l=1}^L d_l e^{-\sqrt{R_l}} P_{I_j}F_l
+         \ \in\mathcal B,
+\]
+and on each discarded one use $P_{I_j}G_p$. On the retained packets
+and levels $1\le l\le L$ the logarithm of the coefficient ratio
+relative to \eqref{go:dual} is at least
+\[
+       \sqrt l-\sqrt{R_l}-\log(2A/d_l)
+                 \ge V_D(l)-O(\log(L+1)).
+\]
+Everywhere the ratio is at least $1/2$. By the first marginal in
+\eqref{go:joint} the mass of all discarded packets is
+$O((L+1)^{-2})$. Their lost gain is at most a constant since
+$V_D\le\sqrt D$ and $D\le L$. Now \eqref{go:jensen} gives
+\eqref{go:lower} by estimating
+$m^{-1}\sum_j(E(p_j,H_j)-E(p_j,G_p))$ from below.
+\end{proof}
+
+\subsection{The profile cannot remain fixed}
+
+For $2^D$ successive packets $p_1,\dots,p_{2^D}$ label a complete
+binary tree by the equal means of the leaves below each node. A node
+is the mean of its two children.
+
+\begin{lem}\label{go:drift}
+For $A,\eta>0$ there is $\delta>0$ with the following property
+for all sufficiently large $D$. Suppose $p_*$ precedes all
+$2^D$ leaves or follows them all. If $p_*(E)\ge\eta$ on a set
+of cardinality at most $2^{AD}$, some node $q$ of the tree
+satisfies $\Delta(p_*,q)>\delta$.
+\end{lem}
+\begin{proof}
+Suppose instead that $D\to\infty$ and all these binary defects tend
+to zero uniformly over the nodes. Let $w_l=W_l(p_*)$.
+By Lemma~\ref{go:close},
+\begin{equation}\label{go:common}
+        \sup_q\|W(q)-w\|_1\to0,\qquad
+           w_l\to0\quad\text{for every fixed }l.
+\end{equation}
+
+Indeed a worst node along a subsequence suffices to check
+uniformity, using symmetry of $\Delta$ when the tree comes first.
+The same proof gives
+$\sup_q\|B(q)-B(p_*)\|_2=o(1)$.
+
+We locate a positive mass below a fixed multiple of $D$. Set
+$B=A+2$ and $M=\lceil AD\rceil$. Use singleton intervals on
+$E$ in \eqref{go:test} to obtain $\|P_E u_{p_*}\|_1\le 2e^{\sqrt M}$. Every
+test entry in \eqref{go:dual} is bounded by one. Thus by
+\eqref{go:joint} the mass on $E$ at levels $l>B D$, with $B$ as above, is
+at most
+\[
+  2e^{\sqrt M}\sum_{l>BD}\alpha_l B_l(p_*)
+         \le 2e^{\sqrt M}\left(\sum_{l>BD}e^{-2\sqrt l}\right)^{1/2}
+                      =o(1).
+\]
+Here $\sum_{l>y} e^{-2\sqrt l}\le
+(\sqrt{\lfloor y\rfloor}+1)e^{-2\sqrt{\lfloor y\rfloor}}$ by
+integral comparison.
+Since $p_*(E)\ge\eta$, we obtain $\sum_{l\le BD} w_l\ge\eta-o(1)$.
+
+We next show that there is little mass near zero even after the
+rescaling $l\mapsto l/D$. Let $e_j$ be the mean of $E$ at depth
+$j$, starting at the root. Then $e_j$ is increasing and
+$e_D-e_0=\Delta_D\le\sqrt D+\log2$. Select a depth uniformly from
+$0,\dots,\lfloor D/2\rfloor$, then a node uniformly at that depth,
+and call its probability $P$. For $k\le D/2$ take the $2^k$
+descendants of that node $k$ levels below and denote their defect
+by $\Delta_k(P)$. Its mean at depth $j$ is $e_{j+k}-e_j$.
+Thus
+\[
+   \mathbb E\Delta_k(P)\le\frac{2k}{D}(e_D-e_0)
+                         \le C_0 k/\sqrt D .
+\]
+Apply \eqref{go:lower} with both parameters equal to $k$. Since
+$V_k(l)=\sqrt l$ for $l\le k$, this gives
+\[
+ \mathbb E\sum_{k/2<l\le k}W_l(P)
+         \le C_1\left(\sqrt{k/D}+\frac{\log(k+1)}{\sqrt k}\right).
+\]
+Fix $0<c<1/4$. Sum this bound for dyadic $k$ between a fixed power
+of two $k_0$ and $2cD$. The first terms sum to $O(\sqrt c)$ and the
+second terms sum to $o_{k_0\to\infty}(1)$ by geometric decay. These
+windows cover all $k_0\le l\le cD$. Use \eqref{go:common} once for
+the whole union and use its second assertion for the initial levels.
+Taking first $D\to\infty$ and then $k_0\to\infty$ yields
+\begin{equation}\label{go:small}
+        \limsup_{D\to\infty}\sum_{l\le cD}w_l\le C_2\sqrt c
+\end{equation}
+with an absolute constant.
+
+To estimate $\Delta_D$ from above we must allow other profile
+mass to escape to infinity. For the leaves $p_j$ take the tests
+$F_{j,l}$ in \eqref{go:dual}, trimming each interval to the hull
+of the leaf support. Thus $\sum_j F_{j,l}$ is a convex combination
+of level $l+D$ tests by concatenation. Use
+\[
+ G^\circ=\tfrac14 e^{-\sqrt D}\sum_j G_{p_j}
+     +\frac{\displaystyle
+          \sum_{l\ge1} B_l(p_*)\alpha_{l+D}\sum_j F_{j,l}}
+            {\displaystyle 2\big(1+\sum_{l\ge1} B_l(p_*)\alpha_{l+D}\big)} .
+\]
+It belongs to $\mathcal B$ by \eqref{go:implicit} with coefficients
+$t_{l+D}=B_l(p_*)$ and \eqref{go:test} for the first term.
+Both summands have dual norm at most $1/2$. All supports lie
+in one finite set. For the leaf $p_j$ at a level $l\ge1$ with
+$0<B_l(p_j)\le2 B_l(p_*)$ the coefficient ratio relative to
+\eqref{go:dual} is at least $e^{-U_D(l)}/(4(1+\|\alpha\|_2))$.
+Levels with zero coefficient have zero joint mass. On the set
+$B_l(p_j)>2 B_l(p_*)$ the restricted $\ell_2$ norm of $B(p_j)$
+is at most $2\|B(p_j)-B(p_*)\|_2=o(1)$, so the total $W(p_j)$
+mass there is $o(1)$ uniformly in $j$, by \eqref{go:W}.
+The cost is at most $\sqrt D+\log4$ per unit of that mass, by the
+first summand of $G^\circ$, as it is at level zero where $U_D(0)=\sqrt D$.
+Use \eqref{go:jensen} to estimate
+$2^{-D}\sum_j(E(p_j)-E(p_j,G^\circ))$ and use \eqref{go:common}.
+Writing $U(s)=\sqrt{s+1}-\sqrt s$ gives
+\[
+        \Delta_D/\sqrt D\le\sum_{l\ge0} w_l U(l/D)+o(1).
+\]
+
+Take a fixed $R>B$ and put $L=\lceil R D\rceil$.
+For a fixed positive integer $H$ put $r=\lfloor D/H\rfloor$.
+Apply \eqref{go:lower} to every node at depth $ar$ and its
+descendants $r$ levels below, for $a=0,\ldots,H-1$, using the
+same cutoff $L$. Taking means and summing telescopes to
+$e_{Hr}-e_0\le\Delta_D$. By \eqref{go:common},
+\[
+  \frac{\Delta_D}{\sqrt D}\ge
+     \sum_{l=0}^L w_l\,V_H^*(l/D)+o(1),\qquad
+      V_H^*(s)=H\big(\sqrt s-\sqrt{(s-1/H)_+}\big).
+\]
+Indeed the total normalized error is $O(H\log(L+1)/\sqrt D)+o(1)$
+for fixed $H$, including the rounding of $r$.
+
+On $c\le s\le B+1$ and for $1/H<c$, concavity gives
+\[
+ V_H^*(s)-U(s)\ge \frac1{2\sqrt s}
+                           -\frac1{\sqrt{s+1}+\sqrt s}
+                      \ge \kappa_B>0 ,
+\]
+where the lower bound can be chosen independently of $c$ since the
+difference is positive and tends to infinity at zero. For $s<c$
+the difference is at least $-1$. For $s>B$ it is nonnegative.
+For $l>L$ the missing lower estimate costs at most
+$U(R)\le1/(2\sqrt R)$. We deduce by \eqref{go:small}
+\[
+        0\ge \kappa_B\eta-(1+\kappa_B)C_2\sqrt c-\frac1{2\sqrt R}.
+\]
+Choosing $R$ sufficiently large and $c$ sufficiently small and
+then taking $H>1/c$ contradicts this inequality.
+\end{proof}
+
+
+\subsection{From the defect to a norm}
+For any finitely supported probability $P$ let $P^-,P^+$ denote
+the first and last halves, each renormalized to mass one. Split
+the mass at the median coordinate if needed. Put
+\[
+                  \Phi(P)=\Delta(P^-,P^+).
+\]
+In particular $\Phi((p+q)/2)=\Delta(p,q)$ when $p<q$.
+There is an absolute $M$ with
+\begin{equation}\label{go:mod}
+ 0\le\Phi\le\log 2,\qquad
+             |\Phi(P)-\Phi(Q)|\le M\|P-Q\|_1^{1/2}.
+\end{equation}
+Indeed, for any probabilities $p,q$ and $0<s<1$ we have
+\[
+  0\le (1-s)E(p)+sE(q)-E((1-s)p+sq)
+      \le H(s):=-s\log s-(1-s)\log(1-s)
+\]
+by mixing the individual optimizers in the same proportions.
+For $p,p'$ at $\ell_1$ distance at most $2s$, write
+$p=(1-s)p_c+s p_b$, $p'=(1-s)p_c+s p'_b$ using their common
+mass, and likewise for $q,q'$. Applying the last inequality to $p,q$
+and their mean shows that $\Delta(p,q)$ differs from
+$(1-s)\Delta(p_c,q_c)+s\Delta(p_b,q_b)$ by at most $H(s)$.
+Thus the two binary defects differ by at most $2H(s)+s\log2=O(\sqrt s)$.
+Finally, each normalized half is $4$-Lipschitz in $\ell_1$. For the
+unscaled left halves, when one cut coordinate is earlier, the positive
+excess of that half over the other is bounded by the positive excess
+of the original probabilities. When the cut coordinates agree, the
+discrepancy on that coordinate is bounded by the sum of absolute
+discrepancies before it. This proves the claimed bound for left halves,
+and the argument for right halves is identical. These estimates give
+\eqref{go:mod}.
+
+For each ordinary finitely supported unit vector $x$, put
+$P(x)=(|x_i|^2)_i$. Define on all of $\ell_2$
+\[
+ N_0(x)=\sup_p (1+\lambda\Phi(p)^4)\sum_i\sqrt{p_i}|x_i|,
+\]
+where the supremum is over all finitely supported probabilities and
+$\lambda>0$ is a small absolute constant. This is an absolute norm
+equivalent to the original norm. On the finitely supported unit sphere,
+\begin{equation}\label{go:compare}
+ 1+\lambda\Phi(P(x))^4\le N_0(x)\le 1+8\lambda\Phi(P(x))^4.
+\end{equation}
+Indeed write $r=\|\sqrt p-\sqrt{P(x)}\|_2$ so that
+$\|p-P(x)\|_1\le 2r$. Then
+$\Phi(p)^4\le8\Phi(P(x))^4+32 M^4 r^2$ by \eqref{go:mod}.
+The inner product factor equals $1-r^2/2$. Choose
+$32\lambda M^4\le1/2$ to get the upper bound. The lower bound
+follows by using $p=P(x)$.
+
+\section{A quadratic perturbation of Hilbert space}
+The entropy penalty will control sufficiently long families. For
+bounded lengths we need to detect a single block with a bounded
+number of coordinates, even if the remaining blocks are very long.
+We first regularize the penalty so that changing the amplitude
+of such a block gives a smooth limiting function at every
+positive amplitude. We then add a second term which necessarily
+has a jump in its second derivative along one of these paths.
+Both terms have bounded quadratic second differences.
+
+Differentiation is over the reals, including on the underlying
+real space of a complex Hilbert space. For any function $F$ write
+$\delta_h^2 F(x)=F(x+h)+F(x-h)-2F(x)$.
+
+\subsection{Smoothing the entropy penalty}
+Define
+\[
+  H(x)=2\min_y\big\{N_0(y)^2+\|x-y\|_2^2\big\}-\|x\|_2^2 .
+\]
+The minimizer $u(x)$ exists and is unique by coercivity, weak
+lower semicontinuity and strict convexity. Completion of the square
+at $u=u(x)$ and the trial $y=x/2$ give
+\begin{equation}\label{go:H}
+ 0\le H(x)=2\big(N_0(u)^2-\|u\|_2^2\big)+4\|u-x/2\|_2^2
+       \le \tfrac12\big(N_0(x)^2-\|x\|_2^2\big).
+\end{equation}
+Thus $H(x)\to0$ on ordinary unit vectors implies $N_0(x)\to1$,
+by the fixed Lipschitz bound for $N_0$. The function $H$ has a
+Lipschitz gradient. Indeed $2(x-u(x))$ is a subgradient of
+$N_0^2$ at $u(x)$, so monotonicity of subgradients gives
+$\langle u(x)-u(y),x-y\rangle\ge\|u(x)-u(y)\|_2^2$.
+Comparing the two minima at $x,x+h$ using each other's minimizers
+gives $\nabla H(x)=2x-4u(x)$. The preceding inequality shows that
+this gradient is $2$-Lipschitz.
+
+Take smooth probability densities $w,f$ compactly supported
+in $(1,2),(-1,1)$ respectively and independent real variables
+$z_i$ of density $f$. First on nonzero finitely supported vectors put
+\[
+ Q_z(x)_i=z_i x_i |x_i|,\qquad
+ T_{s,z}x=x+\frac{Q_z(x)}{4s},\qquad
+ A(x)=\int_0^\infty w(s/\|x\|_2)\,
+           \mathbb E_z H(T_{s,z}x)\frac{ds}{\|x\|_2}.
+\]
+Set $A(0)=0$. This is a nonnegative function invariant under all
+coordinate phases, homogeneous of degree two. For $\|x\|_2=1$ write
+$m_3(x)=\sum_i|x_i|^3$. Then
+\begin{equation}\label{go:A}
+ A(x)\lesssim\Phi(P(x))^4+m_3(x)^2,\qquad
+ |A(x)-H(x)|\lesssim\|x\|_\infty .
+\end{equation}
+Indeed, for $y=T_{s,z}x$ on the support of the weight,
+$\|y-x\|_2\le\|x\|_\infty/4$ and
+$\sum_i\big||y_i|^2-|x_i|^2\big|\le m_3(x)$.
+Normalization at most doubles the latter bound. Apply
+\eqref{go:H}, \eqref{go:compare} and \eqref{go:mod} at $y/\|y\|_2$
+for the first estimate and use the bounded gradient on bounded
+sets for the second.
+
+We claim $|\delta_h^2 A(x)|\le12\|h\|_2^2$. For this estimate
+change variables to $s=rR$, with $R=\|x\|_2$. Along a unit-speed
+line away from zero let $F=x+Q_z(x)/(4rR)$ for fixed $1<r<2$.
+The line derivatives satisfy
+\[
+ \|Q_z(x)\|_2\le R^2,\quad
+ \|Q_z'\|_2\le2R,\quad \|Q_z''\|_2\le3,\qquad
+ |(1/R)'|\le R^{-2},\quad |(1/R)''|\le2R^{-3}
+\]
+where second derivatives are taken almost everywhere. In fact
+$u\mapsto u|u|$ has continuous derivative, zero at the origin.
+Along a line with velocity $v$ its second derivative off zero is
+bounded in modulus by $3|v|^2$, by the product rule and
+$0\le |u|''\le |v|^2/|u|$. Summing squares uses
+$\sum |v_i|^4\le1$. Thus
+\[
+       \|F\|_2\le5R/4,\qquad
+       \|F'\|_2\le7/4,\qquad \|F''\|_2\le 9/(4R).
+\]
+The first derivative of $H(F)$ along the line is locally Lipschitz.
+Its derivative in absolute value is at most
+$2(7/4)^2+2(5/4)(9/4)=47/4$ almost everywhere, by the Lipschitz
+gradient estimate. Lines through zero follow by homogeneity.
+Integration gives the claim, with no factor depending on the support.
+
+\begin{lem}\label{go:compact}
+Suppose $x_k,y_k$ are disjointly supported, finitely supported ordinary
+unit vectors and $|\supp x_k|\le K$ for a fixed integer $K$.
+Some subsequence of $t\mapsto A(t x_k+y_k)$ converges locally
+uniformly on $(0,\infty)$ to a twice continuously differentiable
+function.
+\end{lem}
+\begin{proof}
+Pass to a subsequence so that the number of coordinates in $x_k$
+is fixed and their magnitudes, listed in support order, converge.
+Drop coordinates whose magnitudes tend to zero and renormalize.
+This costs $o(1)$ in values on each compact interval by the
+dimension-free first-derivative bounds above. Keep the actual
+coordinate positions. The remaining magnitudes are bounded below.
+
+In the original integral for $A$, keep $s$ fixed. For a retained
+magnitude $a$ of $x_k$, the new magnitude $v$ at $t x_k+y_k$
+has density
+\[
+       \frac{4s}{t^2a^2}\,
+        f\left(\frac{4s(v-ta)}{t^2 a^2}\right)
+\]
+on the support of the weight. Its phase is unchanged. For $t$ in
+a compact subinterval of $(0,\infty)$, the weight restricts $s$
+to a fixed compact subinterval of $(0,\infty)$. The product of
+at most $K$ such densities and the weight has common compact
+support in the integration variables $v,s$, with uniformly bounded
+$t$-derivatives up to order three. After this change of variables
+the argument of $H$ is independent of $t$. On the remaining
+coordinates it is just $T_{s,z}y_k$. Its norm is uniformly bounded,
+with no dependence on $|\supp y_k|$. Differentiating the densities
+therefore gives uniform bounds through order three for the truncated
+paths. Arzel\`a--Ascoli and a diagonal subsequence give local $C^2$
+convergence for those paths. The original paths have the same
+locally uniform limit.
+\end{proof}
+\subsection{A second difference that detects a bounded support}
+For $\tau_j=2^{-j}$, $j\ge1$, define
+\[
+ J(x)=\sum_{j\ge1}\tau_j J_{\tau_j}(x),\qquad
+ J_\tau(x)=\sum_i\big(|x_i|-\tau\|x\|_2\big)_+^2 .
+\]
+On ordinary unit vectors
+\begin{equation}\label{go:flatJ}
+       \tfrac1{16}\|x\|_\infty^3\le J(x)\le 2m_3(x).
+\end{equation}
+For the lower bound choose a threshold between one quarter and
+one half of the largest magnitude. For the upper bound sum
+$\tau_j$ over $\tau_j<|x_i|$ first.
+
+Each $J_\tau$ satisfies $|\delta_h^2 J_\tau(x)|\le12\|h\|_2^2$.
+Indeed, on a unit-speed line of velocity $v$ write $R=\|x\|_2$
+and $u_i=|x_i|-\tau R$. At most $\tau^{-2}$ coordinates are
+active, meaning $u_i>0$. Away from $R=0$ the first derivatives
+match at transitions. At regular points the sum of $2(u_i')^2$
+over active coordinates is at most
+$4\sum_i|v_i|^2+4\tau^2\tau^{-2}=8$.
+The sum of $2u_i|u_i''|$ is at most $4$, using
+$|u_i''|\le |v_i|^2/|x_i|+\tau/R$ there and
+$\sum_i(u_i)_+\le R/\tau$. The functions on a finite support
+are piecewise smooth along the line, with the origin handled by
+homogeneity. Integration gives the bound, also for $J$ by summation.
+
+\begin{lem}\label{go:jump}
+Under the hypotheses of Lemma~\ref{go:compact}, any subsequence
+admits a further subsequence on which $J(t x_k+y_k)$ tends locally
+uniformly on $(0,\infty)$ to a function with unequal one-sided
+second derivatives at some positive $t$.
+\end{lem}
+\begin{proof}
+For $J$ alone list the magnitudes in each block in decreasing
+order and pad by zeros. Pass to coordinatewise limits $(a_i),(b_i)$.
+Then $\sum a_i^2=1$ by the bound on the first support, while
+$\sum b_i^2\le1$. With $R(t)=\sqrt{1+t^2}$ the limit is
+\begin{equation}\label{go:profileJ}
+   \sum_j\tau_j\sum_i\left[
+      (t a_i-\tau_j R(t))_+^2+(b_i-\tau_j R(t))_+^2\right].
+\end{equation}
+Indeed, for each fixed $j$ only a uniformly bounded initial
+segment of either list can contribute. The tails in $j$ converge
+uniformly on compact intervals since the inner sum is at most
+$R(t)^2$. Retaining $R(t)$ is essential if mass escapes in the
+second block.
+
+One-sided second derivatives in \eqref{go:profileJ} can be taken
+termwise in $j$. For fixed $j$ the inner sum has a continuous first
+derivative with Lipschitz constant at most $12$ by the calculation
+above, which only uses upper bounds on the masses and the same
+$R(t)$. The first derivatives are locally uniformly bounded by
+Cauchy--Schwarz on the active terms. Thus the series can be
+differentiated once, and the difference quotients of its derivative
+are dominated by the summable bounds $12\tau_j$.
+
+Take $a=\max a_i>0$. For a sufficiently small dyadic threshold
+$\tau=\tau_j<a$, choose $t_0>0$ with $t_0 a=\tau R(t_0)$.
+The contribution of this coordinate to the right second derivative
+minus the left one is
+\[
+                  2\tau\left(\frac{a}{1+t_0^2}\right)^2 .
+\]
+Other contributions from the first block are nonnegative.
+A coordinate of the second block can switch off at $t_0$ for at
+most one threshold $\tau_l=b_i/R(t_0)$, costing
+$2\tau_l(\tau_l t_0/R(t_0))^2\le2t_0^2 b_i^2$.
+All the negative contributions therefore cost at most $2t_0^2$.
+Since $t_0^2=\tau^2/(a^2-\tau^2)$, the positive contribution
+dominates for sufficiently small $\tau$. The use of arbitrarily
+small thresholds prevents cancellation by simultaneous transitions.
+\end{proof}
+
+\subsection{The norm and the two length regimes}
+For the prescribed $\rho$ take
+\begin{equation}\label{go:N}
+             N(x)^2=\|x\|_2^2+\frac{\rho}{24}\big(A(x)+J(x)\big).
+\end{equation}
+The two second-difference bounds give \eqref{go:quad}. Its lower
+side implies midpoint convexity of $N^2$, hence convexity by
+continuity on every finite-dimensional coordinate space.
+Its upper side at $x=0$ gives even $N(h)^2\le(1+\rho/2)\|h\|_2^2$.
+The unit ball is convex and balanced, so the positive square root
+is a norm by homogeneity. Coordinate phase invariance gives
+$1$-unconditionality. Complete by density to obtain \eqref{go:size}
+and \eqref{go:quad} on $\ell_2$.
+
+Suppose $x_1<\cdots<x_n$ are ordinary unit vectors whose span in
+this norm has a Hilbert isomorphism with distortion $L$. Then
+for every choice of scalars
+\begin{equation}\label{go:diag}
+  L^{-1}\left(\sum_i|a_i|^2 N(x_i)^2\right)^{1/2}
+   \le N\Big(\sum_i a_i x_i\Big)
+   \le L\left(\sum_i|a_i|^2 N(x_i)^2\right)^{1/2}.
+\end{equation}
+Place the Hilbertian norm between $N$ and $LN$, square and
+average over independent signs on the blocks. The norm $N$
+is unaffected and cross terms disappear. The same argument
+applies to any absolute norm and any disjoint vectors.
+
+\begin{proof}[Proof of Theorem~\ref{go:flat}]
+We work along a sequence with $n\to\infty$ and $L\to1$,
+always using ordinary unit generators. We first prove
+$\max_i N(x_i)\to1$. Choose a maximizing index $i$ and use
+$2^r$ of the other generators, in their original order, with
+$r=\lfloor\log_2(n-1)\rfloor$. Label their binary tree by the
+probabilities $P(x_j)$ and successive means. By \eqref{go:bound}
+the sum over internal depths of the mean binary defect at
+each depth is at most $\sqrt r+\log2$, by telescoping. Among
+the first $\lceil r/2\rceil$ depths some node therefore has
+children with defect $o(1)$. The ordinary normalized sum $y$
+of the generators of that node has $\Phi(P(y))=o(1)$ and
+$\|y\|_\infty=o(1)$, since it uses at least $2^{\lfloor r/2\rfloor}$
+disjoint generators with equal coefficients.
+
+Fix $0<s<1$ and put $z=\sqrt s\,x_i+\sqrt{1-s}\,y$.
+Disjointness gives $\|P(z)-P(y)\|_1=2s$ and
+$m_3(z)\le s^{3/2}+\|y\|_\infty$. By \eqref{go:mod} we have
+$\Phi(P(z))^4=O(s^2)+o(1)$. Hence \eqref{go:diag},
+\eqref{go:A}, \eqref{go:flatJ} and \eqref{go:N} give
+\[
+   L^{-2}\big(1+s(N(x_i)^2-1)\big)
+      \le N(z)^2\le1+O(s^{3/2})+o(1)
+\]
+with absolute implied constant. Taking the upper limit for fixed
+$s$ and then sending $s$ to zero proves the assertion.
+
+By \eqref{go:diag}, $N$ tends to one uniformly on the ordinary
+unit spheres of the spans. Since $\rho>0$ is fixed, $J,A$ tend
+uniformly to zero there. Successively \eqref{go:flatJ},
+\eqref{go:A}, \eqref{go:H} and \eqref{go:compare} give
+$\|x\|_\infty\to0$, $H(x)\to0$, $N_0(x)\to1$ and
+$\Phi(P(x))\to0$ uniformly on those spheres.
+
+If the claimed conclusion fails, some $C,\eta>0$ and sets $E$
+of size at most $n^C$ capture squared mass at least $\eta$
+along a subsequence. By disjointness
+$\|P_E\sum c_i x_i\|_2^2=\sum|c_i|^2\|P_E x_i\|_2^2$.
+Thus one block $x_i$ carries that much mass. Use
+$2^D$ of the other blocks on one side of it, with
+$D=\lfloor\log_2((n-1)/2)\rfloor$.
+Then $n^C\le2^{2CD}$ for large $D$. Apply
+Lemma~\ref{go:drift} to $p_*=P(x_i)$ and the tree of those
+blocks. Each node $q$ is $P(y)$ for a normalized sum $y$
+on that side. By symmetry of the binary defect,
+$\Delta(p_*,q)=\Phi(P((x_i+y)/\sqrt2))$. This tends to zero
+uniformly in $q$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{go:main}]
+If there is no gap for some fixed $C$, take successive families
+with $|\supp x_1|\le n^C$ and $L\to1$. An unbounded subsequence
+of lengths contradicts Theorem~\ref{go:flat} by taking $E=\supp x_1$.
+Otherwise take a subsequence of constant length $n\ge2$.
+For the first two ordinary unit generators $x_k,y_k$ of these
+families we have $|\supp x_k|\le n^C$. Pass to limits for their
+two norm values. By \eqref{go:diag}, $N(t x_k+y_k)^2$ tends to
+a quadratic polynomial. But along a further subsequence,
+Lemma~\ref{go:compact} gives a $C^2$ limit function for the
+$A$ term, while Lemma~\ref{go:jump} gives unequal one-sided
+second derivatives for the limit of the $J$ term. Equation
+\eqref{go:N} precludes a quadratic limit.
+\end{proof}
+
+\section{The reverse estimate and its optimal order}\label{go:upper-section}
+
+We now quantify the positive direction. The estimate concerns the
+\emph{number} of coordinates used, with no bound on their positions.
+
+\begin{thm}\label{go:reverse}
+There are absolute constants $c_0,C_0>0$ with the following
+properties for $n\ge2$, $B\ge2$ and $0<\varepsilon\le 1/100$.
+\begin{enumerate}
+\item Every norm $N$ with $\|x\|_2\le N(x)\le B\|x\|_2$ on $\ell_2$
+has successive vectors $x_1<\cdots<x_n$ such that
+\[
+  |\supp x_i|\le n^{C_0(\log B)/\varepsilon}
+     \quad(1\le i\le n),\qquad
+  \|a\|_2\le N\Big(\sum_i a_i x_i\Big)\le(1+\varepsilon)\|a\|_2.
+\]
+\item There is such a norm, allowed to depend on $n,B,\varepsilon$,
+for which any successive family spanning a space at Banach--Mazur
+distance at most $1+\varepsilon$ from $\ell_2^n$ must have
+$|\supp x_1|>n^{c_0(\log B)/\varepsilon}$.
+\end{enumerate}
+Both statements hold over either scalar field.
+\end{thm}
+
+\subsection{The lower bound}
+
+Put $\theta=10\varepsilon/\log n$ and $1/p=1/2-\theta>0$.
+Take
+\[
+                   N(x)=\max\{\|x\|_2,B\|x\|_p\}.
+\]
+Suppose $N(x_i)=1$ on a successive family as in the second part.
+If $|\supp x_1|\le n^{(\log B)/(40\varepsilon)}$, then
+\[
+   \|x_1\|_2\le |\supp x_1|^\theta\|x_1\|_p\le B^{-3/4}.
+\]
+For $z=x_1/\sqrt2+\sum_{i=2}^n x_i/\sqrt{2(n-1)}$ we have
+$\|z\|_2^2\le(1+B^{-3/2})/2$. By disjointness,
+\[
+   B\|z\|_p\le 2^{-1/2}
+     (1+(n-1)^{-p\theta})^{1/p}.
+\]
+If $n=2$ this is $2^{-\theta}=\exp(-10\varepsilon)$.
+If $n\ge3$, it is at most
+$\big((1+e^{-10\varepsilon})/2\big)^{1/2}$, using
+$n-1\ge\sqrt n$ and $p\ge2$.
+Both estimates and the Euclidean bound are strictly below
+$(1+\varepsilon)^{-1}$ in the given range. This contradicts
+\eqref{go:diag}, which holds for this absolute norm as well,
+by taking an infimum over isomorphisms.
+
+\subsection{Reduction to an invariant norm}
+
+We recall a simple use of infinite Ramsey. There is a norm $\nu$
+on $c_{00}$ with the same comparison to $\ell_2$ which is
+unchanged by inserting zeros anywhere in a finite sequence.
+For every $d$ and every $\eta>0$, there are indices $k_1<\cdots<k_d$
+such that
+\begin{equation}\label{go:ramsey}
+ (1-\eta)\nu(b)\le N\Big(\sum_{j=1}^d b_j e_{k_j}\Big)
+                       \le (1+\eta)\nu(b) \quad (b\in\mathbb F^d).
+\end{equation}
+Here $\mathbb F$ denotes the scalar field. Indeed, thin the coordinate
+sequence successively for each finite list of rational scalars
+(rational real and imaginary parts in the complex case) and each
+accuracy $1/m$, using a finite coloring by intervals of norm values.
+Along a diagonal subsequence the norms of the indicated combinations
+converge as the least index tends to infinity, uniformly in the
+remaining indices. Their limits define $\nu$ by density, since the
+norms are $B$-Lipschitz. Inserting zeros does not affect the limit.
+A finite net of the Euclidean sphere gives \eqref{go:ramsey}.
+No invariance under permutations is assumed.
+
+\subsection{Random lists invariant in mean under blocking}
+
+The intensity $dt\,dx/x^2$ is invariant under simultaneously
+multiplying the time coordinate $t$ and the squared size $x$ by
+the same number. On combining independent blocks with coefficients
+$a_i$, we give block $i$ a time interval of length $|a_i|^2$.
+The resulting list has the same underlying Poisson process as a
+single block. To keep the number of entries finite we use a cutoff
+on the logarithmic size scale. Tapering its ends gives the desired
+dependence on $\varepsilon$.
+
+Choose $0<\gamma\le 1/8$ with $\gamma\log n\le1/8$, and put
+\[
+   L=4(\log B)/\gamma,\qquad
+   0<b\le1/16,\qquad a_0=b e^{-L}.
+\]
+The top size $b$ will be fixed later. On the real line let
+\[
+   \phi(s)=c_B\big(B^{\min\{1,4s,4(1-s)\}}-1\big)_+,
+              \qquad \int_{\mathbb R}\phi(s)^2\,ds=1 .
+\]
+This is supported on $[0,1]$ with a plateau of length $1/2$.
+In particular $\|\phi\|_\infty\le\sqrt2$ and $c_B\le3/B$.
+Since $\log(\phi+c_B)$ is $4\log B$-Lipschitz, for all $s,h$,
+\begin{equation}\label{go:shift}
+   |\phi(s+h)-\phi(s)|
+           \le (B^{4|h|}-1)(\phi(s)+c_B),
+\end{equation}
+and the estimate holds with $\phi(s+h)$ on the right as well.
+
+Use a Poisson process on $[0,1]\times(0,\infty)$ with intensity
+\[
+                    \frac{dt\,dx}{L x^2}.
+\]
+Give its points independent uniform scalar phases $\zeta$ (signs
+in the real case). Make the finite list $Y$ of the entries
+\[
+    \zeta\sqrt x\,\phi(s(x)),\qquad s(x)=\log(x/a_0)/L,
+                    \qquad a_0\le x\le b,
+\]
+in increasing time order. The empty list has norm zero. Only sets
+of finite intensity are used, so one may equivalently take a
+Poisson number of independent points on each such set with its
+normalized intensity law. Write $M=\mathbb E\nu(Y)$. We have
+\[
+   \mathbb E\|Y\|_2^2=1,\qquad
+   \mathrm{Var}(\|Y\|_2^2)
+      =\int_{a_0}^{b}x^2\phi(s(x))^4\frac{dx}{Lx^2}\le2b .
+\]
+These are the elementary mean and variance formulas for a Poisson
+sum, obtained by conditioning on the count. Hence
+$1/2\le 1-\sqrt{2b}\le M\le B$, using $|u-1|\le |u^2-1|$
+for $u\ge0$.
+
+For independent copies $Y_i$ and any $z\in\mathbb F^n$ of
+Euclidean norm one, we claim that concatenation satisfies
+\begin{equation}\label{go:expect}
+     \left|\mathbb E\nu\big(z_1Y_1,\ldots,z_nY_n\big)-M\right|
+                       \le C\gamma\log n\, M
+\end{equation}
+with an absolute constant $C$. Write $q_i=|z_i|^2$, omitting zero
+coefficients by zero insertion invariance. Partition the time
+interval into successive intervals $J_i$ of lengths $q_i$.
+The map $(t,x)\mapsto(\inf J_i+q_it,q_i x)$ preserves the intensity
+on its image. Uniform phases absorb the phase of $z_i$. Thus on a
+single process we can couple the concatenated list and the original
+list. In the first one, at times in $J_i$, we use
+$\phi(s(x)+h_i)$ in place of $\phi(s(x))$, where
+$h_i=\log(1/q_i)/L$. In both lists keep the union of the two
+supports, inserting zeros. This preserves order and involves only
+finitely many points almost surely.
+
+Conditional on the points, the expected norm over the independent
+phases is monotone in the entry magnitudes. Indeed, one obtains a
+coordinatewise contraction by averaging extra signs with appropriate
+means and applying convexity. On the union of the intervals with
+$q_i\ge n^{-4}$, use \eqref{go:shift} with factor at most
+$n^{4\gamma}-1$. The expected norm of this part of the list of
+differences is at most
+\[
+           (n^{4\gamma}-1)(M+B c_B\sqrt2).
+\]
+Here the first term uses monotonicity on the original list. For
+the constant term the union of the original and shifted supports
+has length at most two in the $s$ variable at each time. Thus the
+expected sum of $x$ on this union is at most two, and we use the
+upper comparison with $\ell_2$. On each remaining interval use
+\eqref{go:shift} with the shifted function on the right.
+That list restricted to $J_i$ has the law of $\sqrt{q_i}\,Y$.
+The bound for this interval is therefore
+\[
+             (q_i^{-\gamma}-1)\sqrt{q_i}(M+B c_B\sqrt2).
+\]
+For $0<q<1$ and $\gamma\le 1/8$,
+\[
+   \sqrt q(q^{-\gamma}-1)
+        \le \gamma q^{3/8}\log(1/q)\le C_1\gamma q^{1/4}.
+\]
+The sum of $q_i^{1/4}$ over $q_i<n^{-4}$ is at most one.
+Since $n^{4\gamma}-1\le 8\gamma\log n$, summing the bounds and
+using $M\ge1/2$ proves \eqref{go:expect} by the triangle inequality.
+
+\subsection{Concentration and the support bound}
+
+We give the elementary concentration estimate needed here.
+Suppose $U_j$ are independent scalar random variables of modulus
+at most $r$ and $f$ is a convex real function on the finite
+coordinate space, $B$-Lipschitz for the Euclidean norm. Then
+\begin{equation}\label{go:concentration}
+    \mathbb P\{|f(U)-\mathbb E f(U)|>u\}
+                  \le 2\exp(1-u/(4Br)).
+\end{equation}
+Let $f_j$ be the infimum of $f$ obtained by varying coordinate
+$j$ in the closed disk of radius $r$. A supporting functional of
+$f$ at the given point has Euclidean norm at most $B$, taking real
+functionals in the complex case. Thus pointwise
+\[
+     0\le f-f_j\le2Br,\qquad
+                   \sum_j(f-f_j)^2\le4B^2r^2 .
+\]
+For $|t|\le1/(4Br)$, variance tensorization gives
+\[
+ \mathrm{Var}(e^{tf/2})\le
+       \sum_j\mathbb E (e^{tf/2}-e^{tf_j/2})^2
+       \le 2t^2B^2r^2 \mathbb E e^{tf}.
+\]
+For the first inequality, the martingale difference at $j$ in
+the successive coordinate filtration is unchanged by subtracting
+the function $e^{tf_j/2}$ independent of coordinate $j$. Its
+squared norm is at most the corresponding squared difference
+on the right. The second inequality follows by the mean value
+theorem and $e^{2|t|Br}<2$. For
+$F(t)=\log\mathbb E e^{t(f-\mathbb E f)}$ this yields
+$F(t)\le 2F(t/2)+4t^2B^2r^2$. Iterating and using $F'(0)=0$
+gives $F(t)\le8t^2B^2r^2$. The two endpoint choices of $t$ and
+Markov's inequality give \eqref{go:concentration}.
+
+Take $\eta=\varepsilon/100$, choose $\gamma=c\eta/\log n$
+with $c>0$ an absolute constant small enough that the bound in
+\eqref{go:expect} is at most $\eta M$, and set
+\[
+   \sqrt{2b}=r=\frac{\eta}{100Bn\log(1+2/\eta)},\qquad
+                m=\left\lceil\frac{B^2}{a_0\eta^2}\right\rceil .
+\]
+Split the time interval for each independent list into $m$ equal
+slots. Keep the first point with $a_0\le x\le b$ in each slot
+and insert a zero if there is none. Write $Y'_i$ for the resulting
+lists of length $m$. Their $nm$ entries are independent, with
+moduli at most $r$. In each list the expected discarded squared
+Euclidean mass is at most $\kappa/m$, where
+$\kappa=(1/a_0-1/b)/L\le1/a_0$ is the total intensity of the
+size interval. Indeed, given the count, the times are independent
+uniform and independent of the marks. A discarded point shares a
+slot with another point. Bounding by the number of ordered colliding
+pairs and using the second factorial moment $\kappa^2$ of the count
+and the mean squared entry $1/\kappa$ gives the assertion.
+Thus for each unit $z$, with zero insertion understood,
+\[
+ \left|\mathbb E\nu\big(z_1Y'_1,\dots,z_nY'_n\big)
+           -\mathbb E\nu\big(z_1Y_1,\dots,z_nY_n\big)\right|
+                    \le B\sqrt{\kappa/m}\le\eta .
+\]
+
+Take an $\eta$-net on the Euclidean unit sphere of $\mathbb F^n$
+of size at most $(1+2/\eta)^{2n}$ by volume comparison. At each
+net point use \eqref{go:concentration} for the convex function
+of the $nm$ entries given by $\nu(z_1Y'_1,\dots,z_nY'_n)$.
+It is $B$-Lipschitz since $|z_i|\le1$. A union bound with
+$u=\eta$ gives a realization with
+\[
+   \left|\nu\big(z_1Y'_1,\dots,z_nY'_n\big)-M\right|
+                       \le\eta M+2\eta\le5\eta M
+\]
+on the whole net. The operator norm of this realized map in $z$
+is at most $(1+5\eta)M/(1-\eta)$ by approximation from the net.
+Consequently its norm on every unit vector is between
+$(1-8\eta)M$ and $(1+8\eta)M$. Apply \eqref{go:ramsey} with $d=nm$
+and rescale all blocks by the same factor. The resulting ratio
+is at most $(1+\eta)(1+8\eta)/((1-\eta)(1-8\eta))<1+\varepsilon$.
+Finally,
+\[
+   \log m\le L+O\big(\log(Bn/\eta)\big)
+             \le C_0(\log n)(\log B)/\varepsilon
+\]
+by the parameter choices. This proves Theorem~\ref{go:reverse}.
+
+\section*{Proof coverage and contributions}
+The analytic proofs are given in the text. The companion scripts check
+finite cases of the Poisson taper estimates, cancellation of derivative
+jumps, the Poisson rescaling, truncation and concentration. They
+do not establish compactness, limiting assertions or the general
+theorems. Willy Nilsson directed the research. OpenAI ChatGPT
+and Codex contributed substantially to the mathematical arguments,
+writing, review and computational tests. No historical priority
+is claimed.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{go:AM}
+D.~Amir and V.~D.~Milman,
+\href{https://doi.org/10.1007/BF02761116}{\emph{A quantitative finite-dimensional Krivine theorem}},
+Israel J. Math. \textbf{50} (1985), 1--12.
+\bibitem{go:BCM}
+K.~Beanland, R.~Causey and P.~Motakis,
+\href{https://doi.org/10.1007/s11856-016-1347-0}{\emph{Arbitrarily distortable Banach spaces of higher order}},
+Israel J. Math. \textbf{214} (2016), 553--581.
+Numbering follows \href{https://arxiv.org/abs/1408.5065v1}{arXiv:1408.5065v1}.
+\bibitem{go:BS}
+A.~Brunel and L.~Sucheston,
+\emph{On sequences invariant under spreading in Banach spaces},
+in Probability in Banach Spaces, Lecture Notes in Math. \textbf{526}
+(1976), 21--31.
+\bibitem{go:Dodos1}
+P.~Dodos, \href{https://mathoverflow.net/q/12420}{\emph{Asymptotic non-distortion of the separable Hilbert space}},
+MathOverflow, question 12420 (2010).
+\bibitem{go:Dodos2}
+P.~Dodos, \href{https://mathoverflow.net/q/14263}{\emph{Yet more on distortion}},
+MathOverflow, question 14263 (2010).
+\bibitem{go:G89}
+W.~T.~Gowers,
+\href{https://doi.org/10.1007/BF02772661}{\emph{Symmetric block bases in finite-dimensional normed spaces}},
+Israel J. Math. \textbf{68} (1989), 193--219.
+\bibitem{go:G90}
+W.~T.~Gowers,
+\href{https://doi.org/10.1007/BF02937300}{\emph{Symmetric block bases of sequences with large average growth}},
+Israel J. Math. \textbf{69} (1990), 129--151.
+\bibitem{go:MO}
+W.~T.~Gowers,
+\href{https://mathoverflow.net/a/14309}{Response to P.~Dodos on distortion},
+MathOverflow, answer 14309 (2010).
+\bibitem{go:Krivine}
+J.-L.~Krivine,
+\emph{Sous-espaces de dimension finie des espaces de Banach r\'eticul\'es},
+Ann. of Math. (2) \textbf{104} (1976), 1--29.
+\bibitem{go:Lemberg}
+H.~Lemberg,
+\href{https://doi.org/10.1007/BF02761678}{\emph{Nouvelle d\'emonstration d'un th\'eor\`eme de J.~L.~Krivine sur la finie repr\'esentation de $\ell_p$ dans un espace de Banach}},
+Israel J. Math. \textbf{39} (1981), 341--348.
+\bibitem{go:OSK}
+E.~Odell and Th.~Schlumprecht,
+\href{https://arxiv.org/abs/math/9308205}{\emph{On impossible extensions of Krivine's theorem}},
+arXiv:math/9308205 (1993).
+\bibitem{go:OS}
+E.~Odell and Th.~Schlumprecht,
+\href{https://doi.org/10.1007/BF02398436}{\emph{The distortion problem}},
+Acta Math. \textbf{173} (1994), 259--281.
+\bibitem{go:Rosenthal}
+H.~P.~Rosenthal,
+\href{https://doi.org/10.1016/0022-1236(78)90086-1}{\emph{On a theorem of J.~L.~Krivine concerning block finite representability of $\ell_p$ in general Banach spaces}},
+J. Funct. Anal. \textbf{28} (1978), 197--225.
+\bibitem{go:Sch}
+Th.~Schlumprecht,
+\href{https://doi.org/10.1007/BF02782845}{\emph{An arbitrarily distortable Banach space}},
+Israel J. Math. \textbf{76} (1991), 81--95.
+\bibitem{go:Lit}
+A.~E.~Litvak,
+\href{https://library.slmath.org/books/Book34/files/litext.pdf}{\emph{The extension of the finite-dimensional version of Krivine's theorem to quasi-normed spaces}},
+in Convex Geometric Analysis, MSRI Publications \textbf{34} (1998),
+139--148.
+\bibitem{go:Draft}
+ResearchReplay project manuscript,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/banach-geometry/embeddings/source/gowers.tex}{\emph{The support size of almost Euclidean block bases}} (2026).
+\end{thebibliography}
+
+\end{document}
